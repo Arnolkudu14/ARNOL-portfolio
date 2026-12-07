@@ -2,6 +2,15 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "yellow";
+          if (t !== "yellow")
+            document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090909" />
     <meta
@@ -9,10 +18,7 @@
       content="Arnol Kudu - Web Developer dan Digital Creative Freelancer."
     />
     <title>Arnol Kudu | Digital Freelancer</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,13 +35,67 @@
         --bg: #090909;
         --surface: #121212;
         --surface2: #1a1a1a;
-        --yellow: #facc15;
-        --yellow2: #eab308;
+        --accent: #facc15;
+        --accent-2: #fde047;
+        --accent-3: #6b5a1f;
+        --accent-rgb: 250, 204, 21;
+        --yellow: var(--accent);
+        --yellow2: var(--accent-3);
         --white: #f8f8f8;
         --muted: #a1a1a1;
         --border: rgba(255, 255, 255, 0.09);
         --heading: "Space Grotesk", sans-serif;
         --body: "DM Sans", sans-serif;
+      }
+
+      /* ===== TEMA WARNA (data-theme pada <html>) ===== */
+      [data-theme="yellow"] {
+        --accent: #facc15;
+        --accent-2: #fde047;
+        --accent-3: #6b5a1f;
+        --accent-rgb: 250, 204, 21;
+      }
+      [data-theme="cyan"] {
+        --accent: #22d3ee;
+        --accent-2: #67e8f9;
+        --accent-3: #155e75;
+        --accent-rgb: 34, 211, 238;
+      }
+      [data-theme="green"] {
+        --accent: #22c55e;
+        --accent-2: #86efac;
+        --accent-3: #14532d;
+        --accent-rgb: 34, 197, 94;
+      }
+      [data-theme="pink"] {
+        --accent: #f472b6;
+        --accent-2: #fbcfe8;
+        --accent-3: #831843;
+        --accent-rgb: 244, 114, 182;
+      }
+      [data-theme="orange"] {
+        --accent: #fb923c;
+        --accent-2: #fed7aa;
+        --accent-3: #7c2d12;
+        --accent-rgb: 251, 146, 60;
+      }
+      [data-theme="purple"] {
+        --accent: #a78bfa;
+        --accent-2: #ddd6fe;
+        --accent-3: #4c1d95;
+        --accent-rgb: 167, 139, 250;
+      }
+      [data-theme="red"] {
+        --accent: #f87171;
+        --accent-2: #fecaca;
+        --accent-3: #7f1d1d;
+        --accent-rgb: 248, 113, 113;
+      }
+      [data-theme="blue"] {
+        --accent: #60a5fa;
+        --accent-2: #bfdbfe;
+        --accent-3: #1e3a8a;
+        --accent-rgb: 96, 165, 250;
       }
 
       * {
@@ -110,7 +170,12 @@
       }
 
       .gradient-text {
-        background: linear-gradient(110deg, #fff4a3, #facc15, #eab308);
+        background: linear-gradient(
+          110deg,
+          var(--accent-2),
+          var(--accent),
+          var(--accent-3)
+        );
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -141,6 +206,17 @@
       .btn-outline {
         border: 1px solid var(--border);
         color: white;
+      }
+
+      .btn-exp {
+        border-color: rgba(var(--accent-rgb), 0.33);
+        color: var(--yellow);
+      }
+
+      .btn-exp:hover {
+        border-color: var(--yellow);
+        background: rgba(var(--accent-rgb), 0.06);
+        color: var(--yellow);
       }
 
       .btn-outline:hover {
@@ -200,79 +276,6 @@
         border-radius: 7px;
       }
 
-      /* ICON NAVBAR */
-      .nav-links a {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-      }
-
-      .nav-links a > i:first-child {
-        font-size: 14px;
-        color: var(--yellow);
-        transition: transform 0.3s ease;
-      }
-
-      .nav-links a:hover > i:first-child {
-        transform: translateY(-2px) scale(1.12);
-      }
-      /* FIX HOVER TOMBOL HUBUNGI SAYA */
-      .nav-links .nav-cta:hover {
-        background: #ffe66d;
-        color: #111 !important;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px #facc1540;
-      }
-
-      .nav-links .nav-cta:hover span {
-        color: #111 !important;
-      }
-
-      .nav-links .nav-cta:hover i {
-        color: #111 !important;
-      }
-      /* ICON HUBUNGI SAYA */
-      .nav-links .nav-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        color: #111;
-      }
-
-      .nav-links .nav-cta i {
-        display: inline-block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        color: #111 !important;
-        font-size: 14px;
-      }
-
-      .nav-links .nav-cta span {
-        display: inline-block;
-      }
-
-      /* RESPONSIVE ANDROID */
-      @media (max-width: 700px) {
-        .nav-links a {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          padding: 15px 5px;
-        }
-
-        .nav-links a > i:first-child {
-          width: 20px;
-          text-align: center;
-          font-size: 16px;
-        }
-
-        .nav-links .nav-cta {
-          justify-content: center;
-          margin-top: 12px;
-        }
-      }
-
       .menu-toggle {
         display: none;
         background: none;
@@ -280,6 +283,18 @@
         color: white;
         font-size: 23px;
         cursor: pointer;
+      }
+
+      /* Pada desktop: ikon menu tampil berwarna kuning di samping teks */
+      .nav-links a:not(.nav-cta) i {
+        color: var(--yellow);
+        margin-right: 7px;
+        font-size: 12px;
+      }
+
+      /* Tombol Berikan Komentar hanya tampil di menu mobile */
+      .nav-comment {
+        display: none;
       }
 
       /* HERO */
@@ -396,18 +411,18 @@
         inset: -60%;
         background: conic-gradient(
           from 0deg,
-          #facc15,
+          var(--accent),
           #141414 22%,
-          #facc15 38%,
+          var(--accent) 38%,
           #141414 60%,
-          #facc15 76%,
+          var(--accent) 76%,
           #141414
         );
         z-index: 0;
         animation: neonSpin 6s linear infinite;
       }
 
-      /* Mask interior -> hanya menyisakan cincin neon tipis di tepi */
+      /* Mask interior -> hanya menyisakan cincin neon tipis di tepi kartu */
       .profile-frame:after {
         content: "";
         position: absolute;
@@ -463,7 +478,7 @@
 
       .profile-frame.is-tilting {
         box-shadow:
-          0 35px 110px #facc1530,
+          0 35px 110px rgba(var(--accent-rgb), 0.19),
           0 25px 90px #0009;
       }
 
@@ -515,7 +530,7 @@
         place-items: center;
         width: 34px;
         height: 34px;
-        background: #facc151c;
+        background: rgba(var(--accent-rgb), 0.11);
         color: var(--yellow);
         border-radius: 8px;
         margin-right: 8px;
@@ -573,15 +588,15 @@
 
       .service-card:hover {
         transform: translateY(-7px);
-        border-color: #facc1570;
-        box-shadow: 0 15px 45px #facc150c;
+        border-color: rgba(var(--accent-rgb), 0.44);
+        box-shadow: 0 15px 45px rgba(var(--accent-rgb), 0.05);
       }
 
       .service-icon {
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        background: #facc1518;
+        background: rgba(var(--accent-rgb), 0.09);
         color: var(--yellow);
         display: grid;
         place-items: center;
@@ -663,13 +678,13 @@
         text-shadow: 0 1px 0 #ffffff66;
         background: linear-gradient(
           135deg,
-          #fde047 0%,
-          #facc15 38%,
-          #6b5a1f 74%,
+          var(--accent-2) 0%,
+          var(--accent) 38%,
+          var(--accent-3) 74%,
           #161616 100%
         );
-        border: 1px solid #facc1555;
-        box-shadow: 0 8px 22px #facc1530;
+        border: 1px solid rgba(var(--accent-rgb), 0.33);
+        box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.19);
         position: relative;
         overflow: hidden;
         transition:
@@ -703,7 +718,7 @@
       .btn-pesan:hover {
         transform: translateY(-3px);
         filter: brightness(1.06);
-        box-shadow: 0 14px 32px #facc1555;
+        box-shadow: 0 14px 32px rgba(var(--accent-rgb), 0.33);
       }
 
       .btn-pesan:hover:before {
@@ -712,6 +727,181 @@
 
       .btn-pesan:active {
         transform: translateY(-1px) scale(0.99);
+      }
+
+      /* ===== EXPERIENCE & EDUCATION ===== */
+      #experience {
+        scroll-margin-top: 90px;
+      }
+
+      /* Kartu pendidikan dengan cincin neon berputar pada ikon */
+      .edu-card {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        margin: 44px auto 52px;
+        max-width: 840px;
+        padding: 28px 32px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #1a1710, #121212);
+        border: 1px solid rgba(var(--accent-rgb), 0.13);
+        box-shadow: 0 18px 50px #0008;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .edu-card:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(
+          180deg,
+          var(--accent-2),
+          var(--accent),
+          var(--accent-3)
+        );
+      }
+
+      .edu-icon {
+        flex: none;
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+
+      .edu-icon:before {
+        content: "";
+        position: absolute;
+        inset: -55%;
+        background: conic-gradient(
+          from 0deg,
+          var(--accent),
+          #141414 30%,
+          var(--accent) 60%,
+          #141414
+        );
+        animation: neonSpin 8s linear infinite;
+        z-index: 0;
+      }
+
+      .edu-icon:after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: linear-gradient(
+          160deg,
+          var(--accent-2),
+          var(--accent) 60%,
+          var(--accent-3)
+        );
+        z-index: 1;
+      }
+
+      .edu-icon i {
+        position: relative;
+        z-index: 2;
+        font-size: 34px;
+        color: #1a1500;
+      }
+
+      .edu-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .edu-tag {
+        color: var(--yellow);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      .edu-body h3 {
+        font: 700 22px/1.2 var(--heading);
+        margin: 6px 0 2px;
+        letter-spacing: -0.4px;
+      }
+
+      .edu-major {
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .edu-note {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      /* Grid keahlian disesuaikan dengan kartu layanan */
+      .exp-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .exp-item {
+        padding: 22px 18px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .exp-item:hover {
+        transform: translateY(-5px);
+        border-color: rgba(var(--accent-rgb), 0.33);
+        box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.09);
+      }
+
+      .exp-ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        color: var(--yellow);
+        background: rgba(var(--accent-rgb), 0.06);
+        border: 1px solid rgba(var(--accent-rgb), 0.15);
+        margin-bottom: 14px;
+      }
+
+      .exp-item h4 {
+        font: 700 14px/1.3 var(--heading);
+        margin-bottom: 6px;
+      }
+
+      .exp-item p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 900px) {
+        .exp-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .edu-card {
+          flex-direction: column;
+          text-align: center;
+          gap: 18px;
+          padding: 26px 22px;
+        }
       }
 
       /* PORTFOLIO */
@@ -744,7 +934,7 @@
 
       .project-card:hover {
         transform: translateY(-6px);
-        border-color: #facc1560;
+        border-color: rgba(var(--accent-rgb), 0.38);
       }
 
       .project-preview {
@@ -884,7 +1074,7 @@
 
       .about-visual .big-icon {
         font-size: 120px;
-        color: #facc1570;
+        color: rgba(var(--accent-rgb), 0.44);
       }
 
       .about-visual:after {
@@ -957,9 +1147,14 @@
         padding: 60px 25px;
         text-align: center;
         border-radius: 20px;
-        border: 1px solid #facc1540;
+        border: 1px solid rgba(var(--accent-rgb), 0.25);
         background:
-          radial-gradient(ellipse at top, #facc1519, transparent 65%), #121212;
+          radial-gradient(
+            ellipse at top,
+            rgba(var(--accent-rgb), 0.1),
+            transparent 65%
+          ),
+          #121212;
       }
 
       .contact-box h2 {
@@ -981,6 +1176,93 @@
         flex-wrap: wrap;
       }
 
+      /* ===== PETA LOKASI (KOS SAVILLAH, Kota Kupang) ===== */
+      .location-card {
+        margin-top: 26px;
+        scroll-margin-top: 90px;
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px solid rgba(var(--accent-rgb), 0.22);
+        background:
+          radial-gradient(
+            ellipse at top right,
+            rgba(var(--accent-rgb), 0.08),
+            transparent 60%
+          ),
+          var(--surface);
+      }
+      .location-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 26px;
+        align-items: center;
+      }
+      .location-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .location-info .loc-tag {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+      .location-info h3 {
+        font: 700 clamp(22px, 3.4vw, 30px)/1.15 var(--heading);
+        letter-spacing: -0.5px;
+        color: #fff;
+      }
+      .location-info .loc-addr {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      .location-info .loc-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        margin-top: 4px;
+        transition:
+          color 0.3s,
+          gap 0.3s;
+      }
+      .location-info .loc-link:hover {
+        color: var(--accent);
+        gap: 12px;
+      }
+      .location-map {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 14px 34px #0007;
+        line-height: 0;
+      }
+      .location-map iframe {
+        display: block;
+        width: 100%;
+        height: 340px;
+        border: 0;
+      }
+      @media (max-width: 720px) {
+        .location-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .location-info {
+          text-align: center;
+          align-items: center;
+        }
+        .location-map iframe {
+          height: 280px;
+        }
+      }
+
       /* TOMBOL PEMICU FORM KOMENTAR */
       .btn-comment {
         display: inline-flex;
@@ -993,7 +1275,7 @@
         font-weight: 800;
         color: var(--yellow);
         background: transparent;
-        border: 1px solid #facc1540;
+        border: 1px solid rgba(var(--accent-rgb), 0.25);
         cursor: pointer;
         transition:
           transform 0.25s ease,
@@ -1004,9 +1286,9 @@
 
       .btn-comment:hover {
         transform: translateY(-3px);
-        background: #facc1510;
+        background: rgba(var(--accent-rgb), 0.06);
         border-color: var(--yellow);
-        box-shadow: 0 10px 28px #facc1520;
+        box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.12);
       }
 
       .btn-comment:active {
@@ -1064,11 +1346,11 @@
         inset: -60%;
         background: conic-gradient(
           from 0deg,
-          #facc15,
+          var(--accent),
           #141414 22%,
-          #facc15 38%,
+          var(--accent) 38%,
           #141414 60%,
-          #facc15 76%,
+          var(--accent) 76%,
           #141414
         );
         z-index: 0;
@@ -1102,11 +1384,12 @@
       @keyframes neonPulse {
         0%,
         100% {
-          filter: drop-shadow(0 0 8px #facc1540) drop-shadow(0 0 20px #facc1518);
+          filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.25))
+            drop-shadow(0 0 20px rgba(var(--accent-rgb), 0.09));
         }
         50% {
-          filter: drop-shadow(0 0 14px #facc1570)
-            drop-shadow(0 0 32px #facc1530);
+          filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.44))
+            drop-shadow(0 0 32px rgba(var(--accent-rgb), 0.19));
         }
       }
 
@@ -1150,7 +1433,7 @@
 
       .comment-close:hover {
         transform: rotate(90deg);
-        background: #facc1520;
+        background: rgba(var(--accent-rgb), 0.12);
         color: var(--yellow);
       }
 
@@ -1188,7 +1471,7 @@
       .comment-form textarea:focus {
         outline: none;
         border-color: var(--yellow);
-        box-shadow: 0 0 0 3px #facc1525;
+        box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
       }
 
       .comment-form textarea {
@@ -1253,13 +1536,13 @@
         text-shadow: 0 1px 0 #ffffff66;
         background: linear-gradient(
           135deg,
-          #fde047 0%,
-          #facc15 38%,
-          #6b5a1f 74%,
+          var(--accent-2) 0%,
+          var(--accent) 38%,
+          var(--accent-3) 74%,
           #161616 100%
         );
-        border: 1px solid #facc1555;
-        box-shadow: 0 8px 22px #facc1530;
+        border: 1px solid rgba(var(--accent-rgb), 0.33);
+        box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.19);
         cursor: pointer;
         transition:
           transform 0.25s ease,
@@ -1270,11 +1553,125 @@
       .btn-submit:hover {
         transform: translateY(-3px);
         filter: brightness(1.06);
-        box-shadow: 0 14px 32px #facc1555;
+        box-shadow: 0 14px 32px rgba(var(--accent-rgb), 0.33);
       }
 
       .btn-submit:active {
         transform: translateY(-1px) scale(0.99);
+      }
+
+      /* ===== THEME SWITCHER (tombol panah + panel geser) ===== */
+      .theme-switch {
+        position: fixed;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1200;
+        display: flex;
+        align-items: stretch;
+      }
+
+      .theme-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-right: 0;
+        border-radius: 14px 0 0 14px;
+        padding: 16px 14px 14px;
+        box-shadow: -10px 0 40px #0006;
+        margin-right: -6px;
+        transform: translateX(112%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.3s ease;
+      }
+
+      .theme-switch.open .theme-panel {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .theme-title {
+        display: block;
+        font: 700 11px var(--heading);
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .swatch {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--c);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .swatch:hover {
+        transform: scale(1.14);
+      }
+
+      .swatch.active {
+        box-shadow:
+          0 0 0 2px var(--surface),
+          0 0 0 4px var(--c);
+      }
+
+      .theme-tab {
+        width: 34px;
+        align-self: stretch;
+        border: 0;
+        border-radius: 10px 0 0 10px;
+        background: linear-gradient(
+          180deg,
+          var(--accent-2),
+          var(--accent) 55%,
+          var(--accent-3)
+        );
+        color: #1a1500;
+        font-size: 17px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        box-shadow: -6px 0 22px rgba(var(--accent-rgb), 0.35);
+        transition: filter 0.25s ease;
+      }
+
+      .theme-tab:hover {
+        filter: brightness(1.08);
+      }
+
+      .theme-tab i {
+        transition: transform 0.3s ease;
+      }
+
+      .theme-switch.open .theme-tab i {
+        transform: rotate(180deg);
+      }
+
+      @media (max-width: 560px) {
+        .theme-tab {
+          width: 30px;
+        }
+        .swatch {
+          width: 26px;
+          height: 26px;
+        }
       }
 
       /* FOOTER */
@@ -1322,7 +1719,7 @@
         font-size: 20px;
         border: 0;
         cursor: pointer;
-        box-shadow: 0 8px 30px #facc1540;
+        box-shadow: 0 8px 30px rgba(var(--accent-rgb), 0.25);
         transition:
           transform 0.3s ease,
           background 0.3s ease;
@@ -1397,40 +1794,121 @@
           top: 67px;
           left: 0;
           width: 100%;
-          padding: 12px 5% 20px;
+          padding: 0 5%;
           background: #111;
           flex-direction: column;
           align-items: stretch;
           gap: 0;
-          border-bottom: 1px solid var(--border);
-
-          /* Animasi toggle */
+          max-height: 0;
+          overflow: hidden;
           opacity: 0;
-          visibility: hidden;
-          transform: translateY(-15px);
+          transform: translateY(-8px);
           pointer-events: none;
-
+          border-bottom: 1px solid transparent;
           transition:
-            opacity 0.35s ease,
-            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-            visibility 0.35s ease;
+            max-height 0.42s ease,
+            padding 0.42s ease,
+            opacity 0.32s ease,
+            transform 0.32s ease,
+            border-color 0.32s ease;
         }
 
         .nav-links.active {
+          max-height: 560px;
+          padding: 14px 5% 22px;
           opacity: 1;
-          visibility: visible;
           transform: translateY(0);
           pointer-events: auto;
+          border-bottom: 1px solid var(--border);
         }
 
         .nav-links a {
           padding: 13px 0;
           border-bottom: 1px solid var(--border);
+          display: flex;
+          align-items: center;
+        }
+
+        .nav-links a:not(.nav-cta) i {
+          display: inline-block;
+          width: 22px;
+          margin-right: 12px;
+          color: var(--yellow);
+          text-align: center;
         }
 
         .nav-links .nav-cta {
-          margin-top: 12px;
+          margin-top: 14px;
           text-align: center;
+        }
+
+        /* Tombol Berikan Komentar di dalam menu mobile */
+        .nav-comment {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          margin-top: 14px;
+          padding: 13px 18px;
+          border-radius: 10px;
+          font-size: 13px;
+          font-weight: 800;
+          color: #1a1500;
+          text-shadow: 0 1px 0 #ffffff66;
+          background: linear-gradient(
+            135deg,
+            var(--accent-2) 0%,
+            var(--accent) 38%,
+            var(--accent-3) 74%,
+            #161616 100%
+          );
+          border: 1px solid rgba(var(--accent-rgb), 0.33);
+          box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.19);
+          cursor: pointer;
+          transition:
+            transform 0.25s ease,
+            filter 0.25s ease,
+            box-shadow 0.25s ease;
+        }
+
+        .nav-comment:hover {
+          transform: translateY(-2px);
+          filter: brightness(1.06);
+          box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.33);
+        }
+
+        /* Stagger: tiap item menu muncul berurutan saat menu dibuka */
+        .nav-links > * {
+          opacity: 0;
+          transform: translateX(-14px);
+          transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+        }
+
+        .nav-links.active > * {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        .nav-links.active > *:nth-child(1) {
+          transition-delay: 0.1s;
+        }
+        .nav-links.active > *:nth-child(2) {
+          transition-delay: 0.16s;
+        }
+        .nav-links.active > *:nth-child(3) {
+          transition-delay: 0.22s;
+        }
+        .nav-links.active > *:nth-child(4) {
+          transition-delay: 0.28s;
+        }
+        .nav-links.active > *:nth-child(5) {
+          transition-delay: 0.34s;
+        }
+        .nav-links.active > *:nth-child(6) {
+          transition-delay: 0.4s;
         }
 
         .hero {
@@ -1600,31 +2078,17 @@
           <i class="fas fa-bars"></i>
         </button>
         <nav class="nav-links" id="navLinks">
-          <a href="#home">
-            <i class="fas fa-house"></i>
-            <span>Home</span>
-          </a>
-
-          <a href="#services">
-            <i class="fas fa-laptop-code"></i>
-            <span>Layanan</span>
-          </a>
-
-          <a href="#portfolio">
-            <i class="fas fa-briefcase"></i>
-            <span>Portfolio</span>
-          </a>
-
-          <a href="#about">
-            <i class="fas fa-user"></i>
-            <span>Tentang</span>
-          </a>
-
-          <a href="#contact" class="nav-cta">
-            <i class="fas fa-envelope"></i>
-            <span>Hubungi Saya</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
+          <a href="#home"><i class="fas fa-house"></i> Home</a>
+          <a href="#services"><i class="fas fa-laptop-code"></i> Layanan</a>
+          <a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a>
+          <a href="#about"><i class="fas fa-user"></i> Tentang</a>
+          <a href="#lokasi"><i class="fas fa-location-dot"></i> Lokasi</a>
+          <a href="#contact" class="nav-cta"
+            >Hubungi Saya <i class="fas fa-arrow-right"></i
+          ></a>
+          <button type="button" class="nav-comment js-open-comment">
+            <i class="far fa-comment-dots"></i> Berikan Komentar
+          </button>
         </nav>
       </div>
     </header>
@@ -1649,6 +2113,9 @@
               <a href="#portfolio" class="btn btn-primary"
                 >Lihat Portfolio <i class="fas fa-arrow-right"></i
               ></a>
+              <a href="#experience" class="btn btn-outline btn-exp"
+                ><i class="fas fa-briefcase"></i> Lihat Pengalaman Saya</a
+              >
               <a href="#contact" class="btn btn-outline"
                 >Diskusi Proyek <i class="far fa-comment-dots"></i
               ></a>
@@ -1708,6 +2175,106 @@
           </div>
           <div class="stat">
             <strong>Digital</strong><span>Digital Solutions</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="reveal">
+            <span class="section-tag">Experience &amp; Education</span>
+            <h2 class="section-title">
+              Pengalaman <span class="yellow">&amp; Keahlian.</span>
+            </h2>
+            <p class="section-desc">
+              Latar belakang pendidikan formal dan bidang keahlian yang saya
+              jalankan secara profesional sebagai freelancer digital.
+            </p>
+          </div>
+
+          <div class="edu-card reveal">
+            <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="edu-body">
+              <span class="edu-tag">Pendidikan</span>
+              <h3>STIKOM Uyelindo Kupang</h3>
+              <p class="edu-major">D-III Teknik Informatika</p>
+              <p class="edu-note">
+                Lulusan program studi Diploma Tiga (D-III) Teknik Informatika di
+                kampus IT STIKOM Uyelindo Kupang. Pendidikan ini memberikan
+                fondasi akademik yang kuat di bidang pemrograman, basis data,
+                jaringan komputer, dan rekayasa perangkat lunak — menjadi dasar
+                untuk setiap layanan digital yang saya kerjakan.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-grid">
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-laptop-code"></i></div>
+              <h4>Website Development</h4>
+              <p>
+                Membangun website profil, company profile, sistem informasi, dan
+                dashboard admin yang responsif dan modern.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico">
+                <i class="fas fa-mobile-screen-button"></i>
+              </div>
+              <h4>Android Application</h4>
+              <p>
+                Mengembangkan aplikasi Android dari prototype hingga fungsional,
+                fokus pada UI/UX dan performa.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-file-powerpoint"></i></div>
+              <h4>PowerPoint Presentation</h4>
+              <p>
+                Menyusun presentasi rapi, modern, dan komunikatif untuk
+                kebutuhan akademik maupun bisnis.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-file-lines"></i></div>
+              <h4>Proposal &amp; Dokumen</h4>
+              <p>
+                Konsultasi, penyuntingan, formatting, dan proofreading dokumen
+                profesional.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-graduation-cap"></i></div>
+              <h4>Skripsi &amp; Tugas Akhir</h4>
+              <p>
+                Pendampingan teknis, konsultasi, editing, dan formatting dokumen
+                akademik.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-pen-nib"></i></div>
+              <h4>Makalah &amp; Karya Ilmiah</h4>
+              <p>
+                Konsultasi struktur, penyuntingan bahasa, dan format dokumen
+                ilmiah.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-palette"></i></div>
+              <h4>Graphic Design</h4>
+              <p>
+                Desain banner, poster, konten media sosial, dan identitas
+                digital.
+              </p>
+            </div>
+            <div class="exp-item reveal">
+              <div class="exp-ico"><i class="fas fa-film"></i></div>
+              <h4>AI Animation &amp; Video</h4>
+              <p>
+                Pembuatan klip animasi AI dan visual kreatif untuk kebutuhan
+                konten digital.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -2260,9 +2827,46 @@
               <a href="mailto:emailanda@example.com" class="btn btn-outline"
                 ><i class="far fa-envelope"></i> Kirim Email</a
               >
-              <button type="button" class="btn-comment" id="openComment">
+              <button
+                type="button"
+                class="btn-comment js-open-comment"
+                id="openComment"
+              >
                 <i class="far fa-comment-dots"></i> Berikan Komentar
               </button>
+            </div>
+          </div>
+
+          <!-- PETA LOKASI: KOS SAVILLAH (SD Muhammadiyah 2 Kupang) -->
+          <div class="location-card reveal" id="lokasi">
+            <div class="location-grid">
+              <div class="location-info">
+                <span class="loc-tag">Lokasi Saya</span>
+                <h3>KOS SAVILLAH</h3>
+                <p class="loc-addr">
+                  Belakang Sekolah Dasar Muhammadiyah 2 Kota Kupang, Jl. K.H.
+                  Ahmad Dahlan No. 2, Kel. Kayu Putih, Kec. Oebobo, Kota Kupang,
+                  Nusa Tenggara Timur.
+                </p>
+                <a
+                  class="loc-link"
+                  href="https://www.google.com/maps/search/?api=1&query=KOS%20SAVILLAH%2C%20Jl.%20K.H.%20Ahmad%20Dahlan%2C%20Kayu%20Putih%2C%20Oebobo%2C%20Kupang"
+                  target="_blank"
+                  rel="noopener"
+                  ><i class="fas fa-location-dot"></i> Buka di Google Maps</a
+                >
+              </div>
+              <div class="location-map">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.2153039135947!2d123.6191926944027!3d-10.163146962871789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2c5683992f0e4f0f%3A0x998f540eeed29833!2sKios%20Oma!5e0!3m2!1sid!2sid!4v1796621518096!5m2!1sid!2sid"
+                  width="600"
+                  height="450"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
             </div>
           </div>
         </div>
@@ -2347,6 +2951,79 @@
       <i class="fas fa-chevron-up"></i>
     </button>
 
+    <!-- THEME SWITCHER: tombol panah di sisi kanan, panel warna geser keluar -->
+    <div class="theme-switch" id="themeSwitch">
+      <div class="theme-panel">
+        <span class="theme-title">Warna Tema</span>
+        <div class="swatch-grid">
+          <button
+            class="swatch active"
+            data-theme="yellow"
+            style="--c: #facc15"
+            aria-label="Tema kuning"
+            title="Kuning"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="cyan"
+            style="--c: #22d3ee"
+            aria-label="Tema cyan"
+            title="Cyan"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="green"
+            style="--c: #22c55e"
+            aria-label="Tema hijau"
+            title="Hijau"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="pink"
+            style="--c: #f472b6"
+            aria-label="Tema pink"
+            title="Pink"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="orange"
+            style="--c: #fb923c"
+            aria-label="Tema oranye"
+            title="Oranye"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="purple"
+            style="--c: #a78bfa"
+            aria-label="Tema ungu"
+            title="Ungu"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="red"
+            style="--c: #f87171"
+            aria-label="Tema merah"
+            title="Merah"
+          ></button>
+          <button
+            class="swatch"
+            data-theme="blue"
+            style="--c: #60a5fa"
+            aria-label="Tema biru"
+            title="Biru"
+          ></button>
+        </div>
+      </div>
+      <button
+        class="theme-tab"
+        id="themeTab"
+        aria-label="Buka pemilih warna tema"
+        aria-expanded="false"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+    </div>
+
     <script>
       /* ============================================================
      KONFIGURASI WHATSAPP  —  SATU-SATUNYA TEMPAT UBAH NOMOR
@@ -2410,6 +3087,51 @@
         });
       }
 
+      /* THEME SWITCHER */
+      (function () {
+        const root = document.documentElement;
+        const sw = document.getElementById("themeSwitch");
+        const tab = document.getElementById("themeTab");
+        if (!sw || !tab) return;
+
+        const saved = localStorage.getItem("theme") || "yellow";
+        applyTheme(saved);
+        markActive(saved);
+
+        tab.addEventListener("click", () => {
+          const open = sw.classList.toggle("open");
+          tab.setAttribute("aria-expanded", String(open));
+        });
+
+        /* Klik di luar panel -> tutup otomatis */
+        document.addEventListener("click", (e) => {
+          if (!sw.classList.contains("open")) return;
+          if (!sw.contains(e.target)) {
+            sw.classList.remove("open");
+            tab.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        sw.querySelectorAll(".swatch").forEach((s) => {
+          s.addEventListener("click", () => {
+            const t = s.dataset.theme;
+            applyTheme(t);
+            markActive(t);
+            localStorage.setItem("theme", t);
+          });
+        });
+
+        function applyTheme(t) {
+          if (t === "yellow") root.removeAttribute("data-theme");
+          else root.setAttribute("data-theme", t);
+        }
+        function markActive(t) {
+          sw.querySelectorAll(".swatch").forEach((x) => {
+            x.classList.toggle("active", x.dataset.theme === t);
+          });
+        }
+      })();
+
       /* MOBILE MENU */
       const menuToggle = document.getElementById("menuToggle");
       const navLinks = document.getElementById("navLinks");
@@ -2421,12 +3143,14 @@
           : '<i class="fas fa-bars"></i>';
       });
 
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("active");
-          menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      document
+        .querySelectorAll(".nav-links a, .nav-links .nav-comment")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+          });
         });
-      });
 
       /* ANIMATION */
       const observer = new IntersectionObserver(
@@ -2598,15 +3322,16 @@
       /* MODAL FORM KOMENTAR -> WHATSAPP ADMIN */
       (function () {
         const modal = document.getElementById("commentModal");
-        const openBtn = document.getElementById("openComment");
         const closeBtn = document.getElementById("commentClose");
         const form = document.getElementById("commentForm");
         if (!modal || !form) return;
+        let lastTrigger = null;
 
-        const open = () => {
+        const open = (trigger) => {
           modal.classList.add("open");
           modal.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
+          lastTrigger = trigger || null;
           setTimeout(() => {
             const f = document.getElementById("cName");
             if (f) f.focus();
@@ -2616,10 +3341,12 @@
           modal.classList.remove("open");
           modal.setAttribute("aria-hidden", "true");
           document.body.style.overflow = "";
-          if (openBtn) openBtn.focus();
+          if (lastTrigger) lastTrigger.focus();
         };
 
-        if (openBtn) openBtn.addEventListener("click", open);
+        document
+          .querySelectorAll(".js-open-comment")
+          .forEach((btn) => btn.addEventListener("click", () => open(btn)));
         if (closeBtn) closeBtn.addEventListener("click", close);
         /* Tutup saat klik area backdrop (di luar panel) */
         modal.addEventListener("click", (e) => {
